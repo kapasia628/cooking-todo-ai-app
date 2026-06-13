@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartChef - Premium AI Cooking Planner & To-Do List</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Elevate your kitchen with SmartChef. A premium AI-powered Gastronomy Planner, Grocery Compiler, and interactive cooking guide.">
+  <meta name="theme-color" content="#FF7A00">
+  
+  <!-- Web App Manifest -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@700;800;900&family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-theme">
+  <!-- Glowing Background Orbs -->
+  <div class="ambient-glow orb-1"></div>
+  <div class="ambient-glow orb-2"></div>
+  <div class="ambient-glow orb-3"></div>
+
+  <!-- Top Premium Header -->
+  <header class="app-header">
+    <div class="header-logo">
+      <div class="logo-circle">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="logo-icon">
+          <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <h1>SmartChef</h1>
+        <span class="badge badge-accent">AI Gastronomy v2.0</span>
+      </div>
+    </div>
+    
+    <div class="header-actions">
+      <!-- PWA Install Button -->
+      <button id="pwa-install-btn" class="btn btn-primary btn-icon-text hidden">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+        <span>Install App</span>
+      </button>
+      
+      <!-- Theme Switcher -->
+      <button id="theme-toggle" class="btn btn-secondary btn-circle" aria-label="Toggle light/dark theme">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="theme-icon-dark"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="theme-icon-light hidden"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+
+      <!-- User Profile Dropdown / Login Trigger -->
+      <div class="user-profile-header" id="user-profile-block">
+        <button id="header-login-btn" class="btn btn-secondary btn-icon-text">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Sign In</span>
+        </button>
+        <div class="user-badge-container hidden" id="user-badge">
+          <span class="user-avatar-text" id="user-avatar-char">U</span>
+          <span class="user-name-text" id="user-name-header">User</span>
+          <button id="header-signout-btn" class="btn-signout" title="Sign Out">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Hero Greeting -->
+  <section class="app-hero">
+    <div class="hero-content">
+      <h2>Savor the Simplicity of Intelligent Cooking</h2>
+      <p>Automate your grocery hunting, visualise budget feasibility in real-time, and cook with a step-by-step narration companion.</p>
+    </div>
+  </section>
+
+  <main class="app-container">
+    
+    <!-- LEFT SIDEBAR: Setup & Prompt Generator -->
+    <aside class="sidebar-section">
+      <div class="card glass-card panel-glow">
+        <h2 class="card-title">
+          <span class="title-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.1a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+          </span>
+          Engine Setup
+        </h2>
+        
+        <form id="planner-form" class="planner-form">
+          <!-- Day Type Dropdown -->
+          <div class="form-group">
+            <label for="day-type">Day Category</label>
+            <div class="select-wrapper">
+              <select id="day-type" name="dayType">
+                <option value="workday">💼 Workday (Quick & Easy)</option>
+                <option value="weekend" selected>🎉 Weekend (Elaborate & Relaxed)</option>
+                <option value="lazy">🛌 Lazy Day (Minimal Prep)</option>
+                <option value="workout">💪 Active Workout (High Protein)</option>
+                <option value="festive">✨ Festive Day (Premium Treats)</option>
+              </select>
+            </div>
+          </div>
+          
+          <!-- Dietary Preferences -->
+          <div class="form-group">
+            <label for="diet-pref">Dietary Filter</label>
+            <div class="select-wrapper">
+              <select id="diet-pref" name="dietPref">
+                <option value="standard" selected>🍖 Anything (Standard)</option>
+                <option value="vegetarian">🥗 Vegetarian</option>
+                <option value="vegan">🌱 Vegan</option>
+                <option value="keto">🥩 Keto / Low Carb</option>
+                <option value="gluten-free">🌾 Gluten-Free</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Currency Preferences -->
+          <div class="form-group">
+            <label for="currency-pref">Currency Mode</label>
+            <div class="select-wrapper">
+              <select id="currency-pref" name="currencyPref">
+                <option value="USD" selected>🇺🇸 USD ($)</option>
+                <option value="INR">🇮🇳 INR (₹)</option>
+                <option value="EUR">🇪🇺 EUR (€)</option>
+                <option value="GBP">🇬🇧 GBP (£)</option>
+              </select>
+            </div>
+          </div>
+          
+          <!-- Budget Slider & Numeric Display -->
+          <div class="form-group">
+            <div class="label-row">
+              <label for="budget-range">Daily Budget Limit</label>
+              <span id="budget-val" class="value-highlight">$45</span>
+            </div>
+            <input type="range" id="budget-range" min="10" max="150" step="5" value="45" aria-label="Budget range">
+          </div>
+          
+          <!-- Portion Scaling -->
+          <div class="form-group">
+            <div class="label-row">
+              <label for="portion-count">Servings Scale</label>
+              <span id="portion-val" class="value-highlight">2 Portions</span>
+            </div>
+            <div class="portions-selector">
+              <button type="button" class="portion-btn" id="portion-dec" aria-label="Decrease portions">-</button>
+              <input type="number" id="portion-count" min="1" max="10" value="2" readonly>
+              <button type="button" class="portion-btn" id="portion-inc" aria-label="Increase portions">+</button>
+            </div>
+          </div>
+          
+          <button type="submit" id="generate-btn" class="btn btn-primary btn-block">
+            <span>✨ Generate AI Meal Plan</span>
+          </button>
+        </form>
+      </div>
+      
+      <!-- AI Chef Custom Customizer Chat -->
+      <div class="card glass-card chat-card panel-glow">
+        <h3 class="card-title">
+          <span class="title-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </span>
+          AI Chef Customizer
+        </h3>
+        <div class="chat-history" id="chat-history">
+          <div class="chat-message chef-message">
+            👨‍🍳 Type special requests to tweak meals: (e.g. "make it spicy", "low cost", "add chocolate")
+          </div>
+        </div>
+        <form id="chat-form" class="chat-input-row">
+          <input type="text" id="chat-input" placeholder="Ask AI Chef..." aria-label="Chat with chef AI">
+          <button type="submit" class="btn btn-primary" aria-label="Send message">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </form>
+      </div>
+    </aside>
+    
+    <!-- CENTER MAIN: Dashboard HUD & Meal Plan Grid -->
+    <section class="main-dashboard">
+      <!-- Live Budget Feasibility HUD -->
+      <div class="card glass-card hud-card panel-glow">
+        <div class="hud-content">
+          <div class="hud-indicator-block">
+            <div class="gauge-container">
+              <svg viewBox="0 0 100 50" class="gauge-svg">
+                <path d="M 10 50 A 40 40 0 0 1 90 50" class="gauge-bg" />
+                <path d="M 10 50 A 40 40 0 0 1 90 50" class="gauge-fill" id="gauge-fill-arc" />
+              </svg>
+              <div class="gauge-overlay">
+                <span id="feasibility-percent">0%</span>
+              </div>
+            </div>
+            <div id="feasibility-badge" class="feasibility-badge green-badge">
+              Within Budget
+            </div>
+          </div>
+          
+          <div class="hud-stats">
+            <div class="hud-stat-item">
+              <span class="stat-label">Total Cost</span>
+              <span id="hud-total-cost" class="stat-value">$0.00</span>
+            </div>
+            <div class="hud-stat-item">
+              <span class="stat-label">Daily Limit</span>
+              <span id="hud-allowed-budget" class="stat-value">$0.00</span>
+            </div>
+            <div class="hud-stat-item">
+              <span class="stat-label">Feasibility</span>
+              <span id="hud-efficiency" class="stat-value">Excellent</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Structured Meal Plan View -->
+      <div class="meal-plan-section">
+        <div class="section-header">
+          <h2>Structured Meal Flow</h2>
+          <span class="meal-day-indicator" id="current-day-label">Weekend Plan</span>
+        </div>
+        
+        <div class="meal-cards-grid" id="meals-grid">
+          <div class="meal-card-loading">Loading delicious meal structures...</div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- RIGHT SIDEBAR: Grocery List & Substitutions -->
+    <aside class="right-section">
+      <!-- Grocery List -->
+      <div class="card glass-card grocery-card panel-glow">
+        <div class="card-header-actions">
+          <h2 class="card-title">
+            <span class="title-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5.62 21H18.4a2 2 0 0 0 1.96-1.58L21.75 8H2.25l1.4 11.42A2 2 0 0 0 5.62 21z"/><path d="m9 8 3-5 3 5"/></svg>
+            </span>
+            Grocery List
+          </h2>
+          <button id="print-grocery-btn" class="btn btn-secondary btn-circle" title="Print/Export Grocery List" aria-label="Print list">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          </button>
+        </div>
+        
+        <div class="grocery-content" id="grocery-list-container">
+          <!-- Loaded dynamically -->
+        </div>
+        
+        <!-- Toggle Tabs -->
+        <div class="card-tabs">
+          <button id="tab-btn-grocery" class="tab-btn active">Shopping List</button>
+          <button id="tab-btn-pantry" class="tab-btn">My Pantry</button>
+        </div>
+
+        <div class="pantry-content hidden" id="pantry-container">
+          <form id="pantry-form" class="pantry-input-row">
+            <input type="text" id="pantry-input" placeholder="Add pantry item..." required aria-label="Pantry item name">
+            <button type="submit" class="btn btn-primary">Add</button>
+          </form>
+          <div class="pantry-list" id="pantry-list-element">
+            <!-- Loaded dynamically -->
+          </div>
+        </div>
+      </div>
+      
+      <!-- Ingredient Substitution Lookup -->
+      <div class="card glass-card substitution-card panel-glow">
+        <h2 class="card-title">
+          <span class="title-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m21 21-6-6m6 6-9-9V9a7 7 0 1 1-7 7M9 9h.01"/></svg>
+          </span>
+          Substitutions
+        </h2>
+        <p class="section-desc">Instantly swap out missing ingredients:</p>
+        <div class="substitution-search-box">
+          <input type="text" id="sub-search" placeholder="Search ingredient to swap..." aria-label="Search substitutions">
+        </div>
+        <div class="substitution-results" id="sub-results-list">
+          <!-- Loaded dynamically -->
+        </div>
+      </div>
+    </aside>
+    
+  </main>
+
+  <!-- Interactive Cooking Mode Modal / Overlay -->
+  <div class="cooking-modal-overlay hidden" id="cooking-modal">
+    <div class="cooking-modal-content">
+      <button class="close-modal-btn" id="close-cooking-btn" aria-label="Close cooking mode">&times;</button>
+      
+      <div class="cooking-header">
+        <span class="badge" id="modal-meal-tag">Breakfast</span>
+        <h2 id="modal-recipe-title">Recipe Title</h2>
+        <p id="modal-recipe-desc">Preparation guide description</p>
+      </div>
+      
+      <div class="cooking-main-layout">
+        <!-- Steps View -->
+        <div class="steps-tracker-container">
+          <div class="step-card">
+            <span class="step-counter" id="modal-step-counter">Step 1 of 4</span>
+            <p class="step-text" id="modal-step-instruction">Step details go here...</p>
+          </div>
+          
+          <div class="step-actions">
+            <button class="btn btn-secondary" id="modal-prev-btn">Previous Step</button>
+            <button class="btn btn-primary" id="modal-next-btn">Next Step</button>
+          </div>
+        </div>
+        
+        <!-- Controls: Reader & Timers -->
+        <div class="cooking-control-hub">
+          <!-- Voice Assistant Panel -->
+          <div class="hub-widget tts-widget">
+            <h3>Voice Assistant</h3>
+            <button class="btn btn-accent btn-block btn-icon-text" id="modal-speak-btn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              <span>Narrate Step</span>
+            </button>
+          </div>
+          
+          <!-- Countdown Timer Widget -->
+          <div class="hub-widget timer-widget">
+            <h3>Cooking Timer</h3>
+            <div class="timer-display" id="modal-timer-time">05:00</div>
+            <div class="timer-buttons">
+              <button class="btn btn-circle btn-primary" id="timer-toggle-btn" aria-label="Play/Pause timer">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" id="timer-play-icon"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" id="timer-pause-icon" class="hidden"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+              </button>
+              <button class="btn btn-circle btn-secondary" id="timer-reset-btn" aria-label="Reset timer">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Progress Bar -->
+      <div class="cooking-overall-progress">
+        <div class="progress-bar-wrapper">
+          <div class="progress-bar-fill" id="modal-progress-bar"></div>
+        </div>
+        <span class="progress-percentage-label" id="modal-progress-label">0% Complete</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gamification Toast -->
+  <div class="toast-success hidden" id="gamification-toast">
+    <div class="toast-content">
+      <div class="toast-badge">🏆 Achievement Unlocked</div>
+      <div class="toast-title" id="toast-achievement-name">Kitchen Master!</div>
+      <div class="toast-body">You cooked the meal successfully. Keep it up!</div>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Bar -->
+  <nav class="mobile-nav">
+    <button class="mobile-nav-btn active" data-tab="setup">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>Setup</span>
+    </button>
+    <button class="mobile-nav-btn" data-tab="meals">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      <span>Meals</span>
+    </button>
+    <button class="mobile-nav-btn" data-tab="groceries">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5.62 21H18.4a2 2 0 0 0 1.96-1.58L21.75 8H2.25l1.4 11.42A2 2 0 0 0 5.62 21z"/><path d="m9 8 3-5 3 5"/></svg>
+      <span>Groceries</span>
+    </button>
+  </nav>
+
+  <!-- Premium Authentication Modal Overlay -->
+  <div class="auth-modal-overlay hidden" id="auth-modal">
+    <div class="auth-modal-content">
+      <button class="close-modal-btn" id="close-auth-btn" aria-label="Close login">&times;</button>
+      
+      <div class="auth-header">
+        <div class="logo-circle">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="logo-icon">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+          </svg>
+        </div>
+        <h2>Welcome to SmartChef</h2>
+        <p>Unlock personalized culinary plans and secure cloud saves</p>
+      </div>
+      
+      <form id="auth-form" class="auth-form">
+        <div class="form-group">
+          <label for="auth-email">Email Address</label>
+          <input type="email" id="auth-email" required placeholder="name@example.com" aria-label="Email address">
+        </div>
+        
+        <div class="form-group">
+          <label for="auth-name">Your Chef Name</label>
+          <input type="text" id="auth-name" required placeholder="Chef Mario" aria-label="Chef Name">
+        </div>
+        
+        <button type="submit" class="btn btn-primary btn-block">
+          <span>🔓 Get Started</span>
+        </button>
+      </form>
+      
+      <div class="auth-divider">
+        <span>OR</span>
+      </div>
+      
+      <div class="social-login-row">
+        <button class="btn btn-secondary btn-block" id="google-login-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M8 12h8m-4-4v8"/></svg>
+          <span>Continue with Google</span>
+        </button>
+      </div>
+
+      <button class="auth-skip-link" id="auth-skip-btn">Skip for now</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
